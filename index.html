@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>cseprepBot Christmas Gift 🎄</title>
+<meta property="og:title" content="A Christmas gift for you 🎄">
+<meta property="og:description" content="Open your wish — from cseprepBot">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#071233;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.badge{position:fixed;top:12px;left:12px;z-index:20;display:flex;align-items:center;gap:8px;background:rgba(4,10,40,.55);padding:6px 12px 6px 6px;border-radius:999px;backdrop-filter:blur(4px)}
+.badge .bot{font-size:26px;position:relative;line-height:1}
+.badge .cap{position:absolute;top:-11px;left:7px;font-size:15px;transform:rotate(-14deg)}
+.badge b{font-size:16px;letter-spacing:.2px}
+#hud{position:fixed;top:58px;left:12px;z-index:20;display:none;flex-direction:column;gap:6px}
+.pill{background:rgba(4,10,40,.6);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;width:max-content}
+#voteBtn{position:fixed;top:58px;right:12px;z-index:21;display:none;background:#ff2e63;color:#fff;border:0;border-radius:999px;padding:12px 16px;font-size:15px;font-weight:800;box-shadow:0 6px 20px rgba(255,46,99,.5);cursor:pointer}
+#sendBar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:12px;background:linear-gradient(transparent,rgba(3,6,30,.75))}
+#sendBtn{background:#ffd93d;color:#3a2400;border:0;border-radius:999px;padding:14px 20px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#landing{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:rgba(6,14,52,.72);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:30px 24px;text-align:center;max-width:420px;width:100%;backdrop-filter:blur(6px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.card .hat{font-size:44px}
+.card h1{font-size:27px;line-height:1.3;margin:12px 0 6px}
+.card p{color:#cdd8ff;margin:6px 0 18px}
+#openBtn{background:#fff3b0;color:#5a3b00;border:0;border-radius:999px;padding:16px 30px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 30px rgba(255,217,61,.35)}
+.modal{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:rgba(2,4,20,.6)}
+.sheet{background:#0d1b4c;border-radius:24px 24px 0 0;width:100%;max-width:520px;max-height:86vh;overflow:auto;padding:22px 20px 30px}
+.sheet h2{margin:0 0 6px;font-size:21px}
+.sheet p{color:#cdd8ff;font-size:14px}
+input[type=text],input[type=tel]{width:100%;padding:14px;border-radius:14px;border:1px solid #3550a8;background:#081440;color:#fff;font-size:17px;margin:8px 0}
+label.consent{display:flex;gap:10px;font-size:13px;color:#cdd8ff;align-items:flex-start;margin:10px 0}
+.primary{width:100%;background:#ff2e63;color:#fff;border:0;border-radius:999px;padding:15px;font-size:17px;font-weight:800;cursor:pointer;margin-top:8px}
+.ghost{width:100%;background:transparent;color:#cdd8ff;border:1px solid #3550a8;border-radius:999px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.row .nm{flex:1;font-weight:700;font-size:15px}
+.row .ct{color:#ffd93d;font-weight:800;min-width:52px;text-align:right}
+.heart{background:#1a2c6e;border:1px solid #3550a8;color:#fff;border-radius:999px;padding:9px 14px;font-size:16px;cursor:pointer}
+.heart.mine{background:#ff2e63;border-color:#ff2e63}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:50;background:#fff;color:#12205c;font-weight:800;border-radius:999px;padding:12px 20px;display:none;max-width:90vw;text-align:center}
+#finale{position:fixed;inset:0;z-index:14;display:none;align-items:center;justify-content:center;flex-direction:column;pointer-events:none;text-align:center;padding:20px}
+#finale .mc{font-family:Georgia,serif;font-style:italic;font-size:52px;color:#ffd93d;text-shadow:0 0 34px rgba(255,190,0,.85),0 4px 10px rgba(0,0,0,.6)}
+#finale .from{font-size:20px;margin-top:8px;text-shadow:0 2px 8px #000}
+</style></head><body>
+<canvas id="scene"></canvas>
+<div class="badge"><span class="bot">🤖<span class="cap">🎅</span></span><b>cseprepBot</b></div>
+<div id="hud"><div class="pill" id="marchPill">🎓 2 students dancing</div><div class="pill" id="acadPill">Academy 1 of 22</div></div>
+<button id="voteBtn">❤️ Vote your academy</button>
+<div id="landing"><div class="card">
+<div class="hat">🎅</div>
+<h1 id="greeting">cseprepBot is wishing you a very happy Christmas!</h1>
+<p>Turn your sound on 🔊</p>
+<button id="openBtn">🎄 Open gift</button>
+</div></div>
+<div id="finale"><div class="mc">Merry Christmas</div><div class="from" id="finaleFrom">from cseprepBot</div></div>
+<div id="sendBar"><button id="sendBtn">🤖🎅 Send your gift to your friend</button></div>
+<div class="modal" id="sendModal"><div class="sheet">
+<h2>🎁 Send your gift</h2><p>Enter your name — your friend will see “<span id="prevName">Your name</span> is wishing you a very happy Christmas!”</p>
+<input type="text" id="senderName" placeholder="Your name" maxlength="40">
+<button class="primary" id="makeLink">Create my gift link</button>
+<div id="linkBox" style="display:none">
+<input type="text" id="myLink" readonly>
+<button class="primary" id="waShare">💬 Share on WhatsApp</button>
+<button class="ghost" id="copyLink">Copy link</button>
+</div>
+<button class="ghost" data-close>Close</button>
+</div></div>
+<div class="modal" id="voteModal"><div class="sheet">
+<h2>❤️ Vote your favourite academy</h2><p>Hearts given by everyone — live.</p>
+<div id="board"></div>
+<button class="ghost" data-close>Close</button>
+</div></div>
+<div class="modal" id="leadModal"><div class="sheet">
+<h2 id="leadTitle">❤️ Give a heart</h2>
+<input type="text" id="leadName" placeholder="Your name" maxlength="60">
+<input type="tel" id="leadMobile" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric">
+<label class="consent"><input type="checkbox" id="leadConsent"><span>I agree cseprepBot may contact me on this number about UPSC preparation.</span></label>
+<button class="primary" id="leadSubmit">❤️ Give heart</button>
+<button class="ghost" data-close>Close</button>
+</div></div>
+<div id="toast"></div>
+<audio id="song" src="chill-macha.mp3" preload="auto" loop></audio>
+<script>
+const RELAY_URL = "https://script.google.com/macros/s/AKfycbzzDL-4DpCPggAsNbJAyD_NtwQKkjVeZ1nJTkZAzgF2vGQMOJUjBs0Koxbl358GlrYV/exec";
+const ACADEMIES=["Lead IAS","Fortune IAS","iLearn IAS","Dakshina Learnings","Xylem IAS","Amrutha IAS","Rise Up IAS","Pathways IAS","Civils 360","Absolute IAS","Kerala State Academy","Shankar IAS","Enlite IAS","Clear IAS","Gallant IAS","Veranda Race","Legendary IAS","Vision IAS","Tathastu","Vajiram & Ravi","Drishti IAS","NEXT IAS"];
+const COLORS=["#ff5d8f","#ffb703","#06d6a0","#4cc9f0","#b388ff","#ff8fa3","#90e0a8","#ffd166"];
+const params=new URLSearchParams(location.search);
+const sender=(params.get("from")||"cseprepBot").slice(0,40);
+document.getElementById("greeting").textContent=sender+" is wishing you a very happy Christmas!";
+document.getElementById("finaleFrom").textContent="from "+sender+" · cseprepBot";
+const cv=document.getElementById("scene"),ctx=cv.getContext("2d");
+let W,H,DPR;function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener("resize",resize);resize();
+const stars=Array.from({length:130},()=>({x:Math.random(),y:Math.random()*.65,r:Math.random()*1.8+.4,tw:Math.random()*6.28}));
+const snow=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),s:Math.random()*2+1,v:Math.random()*.25+.12}));
+let state="landing",t0=performance.now(),paradeStart=0;
+let students=[],spawned=0,buildingIdx=0,buildingX=0,doorT=0,joinedCount=2,finaleShown=false;
+const groundY=()=>H*0.82;
+function sky(t){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#050d33");g.addColorStop(.7,"#0a1c5c");g.addColorStop(1,"#122a7a");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+stars.forEach(s=>{ctx.globalAlpha=.5+.5*Math.sin(t/700+s.tw);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,7);ctx.fill()});ctx.globalAlpha=1;
+// moon
+ctx.fillStyle="#fff3c4";ctx.shadowColor="#ffe89a";ctx.shadowBlur=40;ctx.beginPath();ctx.arc(W*.85,H*.15,34,0,7);ctx.fill();ctx.shadowBlur=0;
+ctx.fillStyle="#f3df9e";[[.84,.14,7],[.87,.17,5],[.83,.18,4]].forEach(c=>{ctx.beginPath();ctx.arc(W*c[0],H*c[1],c[2],0,7);ctx.fill()});
+// hills + palms
+ctx.fillStyle="#081a4d";ctx.beginPath();ctx.moveTo(0,groundY());for(let x=0;x<=W;x+=40)ctx.lineTo(x,groundY()-26-Math.sin(x/130)*16);ctx.lineTo(W,groundY());ctx.fill();
+palm(W*.08,groundY(),1);palm(W*.2,groundY(),.7);palm(W*.95,groundY(),.85);
+ctx.fillStyle="#0a2566";ctx.fillRect(0,groundY(),W,H-groundY());
+ctx.strokeStyle="rgba(255,255,255,.25)";ctx.lineWidth=3;ctx.setLineDash([26,22]);ctx.lineDashOffset=-(t/28)%48;
+[.9,.96].forEach(f=>{ctx.beginPath();ctx.moveTo(0,H*f);ctx.lineTo(W,H*f);ctx.stroke()});ctx.setLineDash([]);
+snow.forEach(f=>{f.y+=f.v/H*16;f.x+=Math.sin(t/900+f.s*9)*.0004;if(f.y>1){f.y=0;f.x=Math.random()}ctx.fillStyle="rgba(255,255,255,.85)";ctx.beginPath();ctx.arc(f.x*W,f.y*H,f.s,0,7);ctx.fill()});
+}
+function palm(x,y,s){ctx.strokeStyle="#0c4a3a";ctx.lineWidth=7*s;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+8*s,y-70*s,x+20*s,y-105*s);ctx.stroke();ctx.lineWidth=5*s;for(let i=0;i<6;i++){const a=-.3-i*.45;ctx.beginPath();ctx.moveTo(x+20*s,y-105*s);ctx.quadraticCurveTo(x+20*s+Math.cos(a)*52*s,y-105*s+Math.sin(a)*30*s-16*s,x+20*s+Math.cos(a)*78*s,y-105*s+Math.sin(a)*46*s+16*s);ctx.stroke()}}
+function person(x,y,s,color,t,phase,hat){const bob=Math.abs(Math.sin(t/180+phase))*5*s,sw=Math.sin(t/180+phase);
+ctx.save();ctx.translate(x,y-bob);ctx.scale(s,s);
+// legs stepping (side profile, moving right)
+ctx.strokeStyle="#26325e";ctx.lineWidth=6;ctx.lineCap="round";
+ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(sw*11,-12);ctx.lineTo(sw*13,0);ctx.stroke();
+ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(-sw*11,-12);ctx.lineTo(-sw*13,0);ctx.stroke();
+// body
+ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-9,-58,18,34,8);ctx.fill();
+// arms swinging/dancing
+ctx.strokeStyle=color;ctx.lineWidth=6;
+ctx.beginPath();ctx.moveTo(2,-50);ctx.lineTo(14,-62+sw*7);ctx.stroke();
+ctx.beginPath();ctx.moveTo(-2,-50);ctx.lineTo(-13,-40-sw*7);ctx.stroke();
+// book
+ctx.fillStyle="#fff3b0";ctx.fillRect(9,-66+sw*7,9,12);
+// head profile
+ctx.fillStyle="#c68642";ctx.beginPath();ctx.arc(3,-68,10,0,7);ctx.fill();
+ctx.fillStyle="#1c1c28";ctx.beginPath();ctx.arc(0,-73,9,Math.PI*.9,Math.PI*2.05);ctx.fill();
+ctx.fillStyle="#111";ctx.beginPath();ctx.arc(8,-68,1.7,0,7);ctx.fill();
+if(hat){ctx.fillStyle="#e63946";ctx.beginPath();ctx.moveTo(-8,-75);ctx.quadraticCurveTo(2,-92,15,-80);ctx.lineTo(9,-74);ctx.fill();ctx.fillStyle="#fff";ctx.fillRect(-9,-77,19,5);ctx.beginPath();ctx.arc(15,-80,4,0,7);ctx.fill()}
+ctx.restore()}
+function santa(x,y,s,t){const bob=Math.abs(Math.sin(t/200))*6*s,sw=Math.sin(t/200);
+ctx.save();ctx.translate(x,y-bob);ctx.scale(s,s);ctx.lineCap="round";
+// sack behind
+ctx.fillStyle="#1d7a4f";ctx.beginPath();ctx.arc(-24,-52,19,0,7);ctx.fill();
+ctx.fillStyle="#ffd93d";ctx.beginPath();ctx.arc(-30,-60,4,0,7);ctx.fill();
+// legs
+ctx.strokeStyle="#c1272d";ctx.lineWidth=10;
+ctx.beginPath();ctx.moveTo(0,-34);ctx.lineTo(sw*13,-16);ctx.lineTo(sw*15,0);ctx.stroke();
+ctx.beginPath();ctx.moveTo(0,-34);ctx.lineTo(-sw*13,-16);ctx.lineTo(-sw*15,0);ctx.stroke();
+ctx.fillStyle="#222";ctx.fillRect(sw*15-3,-4,13,5);ctx.fillRect(-sw*15-3,-4,13,5);
+// belly
+ctx.fillStyle="#e63946";ctx.beginPath();ctx.ellipse(2,-58,21,30,0,0,7);ctx.fill();
+ctx.fillStyle="#222";ctx.fillRect(-17,-46,38,9);ctx.fillStyle="#ffd93d";ctx.fillRect(4,-46,11,9);
+// arm forward with lantern
+ctx.strokeStyle="#e63946";ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(8,-72);ctx.lineTo(28,-58+sw*5);ctx.stroke();
+ctx.fillStyle="#ffd93d";ctx.shadowColor="#ffca3a";ctx.shadowBlur=22;ctx.fillRect(24,-58+sw*5,11,15);ctx.shadowBlur=0;
+ctx.strokeStyle="#e63946";ctx.beginPath();ctx.moveTo(-6,-72);ctx.lineTo(-20,-54-sw*6);ctx.stroke();
+// head + beard profile
+ctx.fillStyle="#f1c27d";ctx.beginPath();ctx.arc(7,-98,14,0,7);ctx.fill();
+ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(-4,-94);ctx.quadraticCurveTo(16,-92,17,-72);ctx.quadraticCurveTo(6,-58,-2,-72);ctx.quadraticCurveTo(-8,-84,-4,-94);ctx.fill();
+ctx.fillStyle="#111";ctx.beginPath();ctx.arc(14,-100,2,0,7);ctx.fill();
+ctx.fillStyle="#e63946";ctx.beginPath();ctx.moveTo(-7,-106);ctx.quadraticCurveTo(6,-130,26,-114);ctx.lineTo(15,-104);ctx.fill();
+ctx.fillStyle="#fff";ctx.fillRect(-8,-109,27,7);ctx.beginPath();ctx.arc(26,-114,6,0,7);ctx.fill();
+ctx.restore()}
+function building(x,name,doorOpen,t){const bw=Math.min(230,W*.58),bh=H*.34,by=groundY()-bh;
+const hues=["#274690","#7a2e2e","#205e63","#5b3a8e","#8e5a20"];
+ctx.fillStyle=hues[buildingIdx%hues.length];ctx.beginPath();ctx.roundRect(x,by,bw,bh,10);ctx.fill();
+ctx.fillStyle="#fff";ctx.beginPath();ctx.roundRect(x-8,by-14,bw+16,18,9);ctx.fill();
+// name board
+ctx.font="800 17px system-ui";const tw=ctx.measureText(name).width+34;
+ctx.fillStyle="#fff3b0";ctx.shadowColor="rgba(255,210,80,.8)";ctx.shadowBlur=16;
+ctx.beginPath();ctx.roundRect(x+bw/2-tw/2,by-58,tw,34,12);ctx.fill();ctx.shadowBlur=0;
+ctx.fillStyle="#12205c";ctx.textAlign="center";ctx.fillText(name,x+bw/2,by-35);
+// windows
+for(let r=0;r<2;r++)for(let c=0;c<3;c++){const lit=(r*3+c+buildingIdx)%4!==0;ctx.fillStyle=lit?"#ffe89a":"#16265e";ctx.beginPath();ctx.roundRect(x+18+c*(bw-36)/3,by+22+r*52,(bw-60)/3,38,7);ctx.fill()}
+// wreath + door
+ctx.strokeStyle="#1d9e6b";ctx.lineWidth=6;ctx.beginPath();ctx.arc(x+bw/2,by+bh-92,13,0,7);ctx.stroke();
+ctx.fillStyle="#ff2e63";ctx.beginPath();ctx.arc(x+bw/2,by+bh-92,4,0,7);ctx.fill();
+const dw=54,dh=76,dx=x+bw/2-dw/2,dy=groundY()-dh;
+ctx.fillStyle=doorOpen?"#ffdf8e":"#4a2c14";ctx.shadowColor=doorOpen?"#ffca3a":"transparent";ctx.shadowBlur=doorOpen?30:0;
+ctx.beginPath();ctx.moveTo(dx,groundY());ctx.lineTo(dx,dy+24);ctx.quadraticCurveTo(dx+dw/2,dy-8,dx+dw,dy+24);ctx.lineTo(dx+dw,groundY());ctx.fill();ctx.shadowBlur=0;
+if(doorOpen){ctx.fillStyle="#6b3f1d";ctx.fillRect(dx-14,dy+16,14,dh-16);ctx.fillRect(dx+dw,dy+16,14,dh-16)}
+return{x:x+bw/2,y:groundY()}}
+function readingRoom(t,elapsed){sky(t);
+const bw=Math.min(340,W*.86),bh=H*.42,bx=(W-bw)/2,by=groundY()-bh;
+ctx.fillStyle="#3a2a5e";ctx.beginPath();ctx.roundRect(bx,by,bw,bh,14);ctx.fill();
+ctx.fillStyle="#fff";ctx.beginPath();ctx.roundRect(bx-12,by-20,bw+24,24,12);ctx.fill();
+ctx.fillStyle="#241743";ctx.beginPath();ctx.moveTo(bx-20,by-14);ctx.lineTo(W/2,by-86);ctx.lineTo(bx+bw+20,by-14);ctx.fill();
+ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(bx-20,by-14);ctx.lineTo(W/2,by-86);ctx.lineTo(bx+bw+20,by-14);ctx.lineTo(bx+bw-6,by-14);ctx.lineTo(W/2,by-70);ctx.lineTo(bx+6,by-14);ctx.fill();
+// big glowing window with student
+const ww=bw*.62,wh=bh*.66,wx=(W-ww)/2,wy=by+bh*.14;
+ctx.fillStyle="#ffdf8e";ctx.shadowColor="#ffca3a";ctx.shadowBlur=44;ctx.beginPath();ctx.roundRect(wx,wy,ww,wh,12);ctx.fill();ctx.shadowBlur=0;
+ctx.save();ctx.beginPath();ctx.roundRect(wx,wy,ww,wh,12);ctx.clip();
+// desk + lamp + student silhouette
+ctx.fillStyle="#8a5a2b";ctx.fillRect(wx+ww*.18,wy+wh*.72,ww*.64,10);ctx.fillRect(wx+ww*.24,wy+wh*.72,8,wh*.28);ctx.fillRect(wx+ww*.72,wy+wh*.72,8,wh*.28);
+ctx.fillStyle="#fff";ctx.fillRect(wx+ww*.42,wy+wh*.63,ww*.24,wh*.1);
+ctx.strokeStyle="#5a3b00";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(wx+ww*.2,wy+wh*.72);ctx.lineTo(wx+ww*.3,wy+wh*.42);ctx.stroke();
+ctx.fillStyle="#ff9f1c";ctx.beginPath();ctx.moveTo(wx+ww*.22,wy+wh*.44);ctx.lineTo(wx+ww*.4,wy+wh*.44);ctx.lineTo(wx+ww*.34,wy+wh*.3);ctx.lineTo(wx+ww*.27,wy+wh*.3);ctx.fill();
+const nod=Math.sin(t/600)*3;
+ctx.fillStyle="#26325e";ctx.beginPath();ctx.roundRect(wx+ww*.5,wy+wh*.44+nod,ww*.17,wh*.3,12);ctx.fill();
+ctx.fillStyle="#c68642";ctx.beginPath();ctx.arc(wx+ww*.58,wy+wh*.4+nod,ww*.075,0,7);ctx.fill();
+ctx.fillStyle="#1c1c28";ctx.beginPath();ctx.arc(wx+ww*.56,wy+wh*.36+nod,ww*.07,Math.PI,7);ctx.fill();
+ctx.restore();
+ctx.strokeStyle="#5a3b00";ctx.lineWidth=6;ctx.strokeRect(wx,wy,ww,wh);ctx.beginPath();ctx.moveTo(W/2,wy);ctx.lineTo(W/2,wy+wh);ctx.stroke();
+// captions
+ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="800 21px system-ui";ctx.shadowColor="#000";ctx.shadowBlur=10;
+const cap=elapsed<3?"A quiet December night…":elapsed<6?"One aspirant. One book. One dream.":"No test! No stress! 🎄";
+ctx.fillText(cap,W/2,H*.14);ctx.shadowBlur=0}
+function slotPos(i){const sx=W*.56,sy=groundY()+H*.045;const col=Math.floor(i/3),row=i%3;
+return{x:sx-86-col*44-(row%2)*10,y:sy+(row-1)*H*.038,s:Math.max(.62,1-col*.035)}}
+function parade(t){sky(t);const el=(t-paradeStart)/1000;
+// building cycle: enter from right, pause at right-of-center while students exit, leave left
+const cycle=7.5,ct=el%cycle;
+buildingIdx=Math.min(ACADEMIES.length-1,Math.floor(el/cycle));
+const bw=Math.min(230,W*.58);
+let bx;if(ct<2.2)bx=W-(W*.62)*(ct/2.2);else if(ct<5.4)bx=W*.38;else bx=W*.38-(W*.38+bw+60)*((ct-5.4)/2.1);
+const doorOpen=ct>2.2&&ct<5.4;
+const door=building(bx,ACADEMIES[buildingIdx],doorOpen,t);
+// spawn joiners for this building
+const want=buildingIdx===0?4:2+(buildingIdx%2);
+const spawnedFor=students.filter(s=>s.b===buildingIdx).length;
+if(doorOpen&&spawnedFor<want&&ct>2.5+spawnedFor*.55){
+students.push({b:buildingIdx,x:door.x,y:groundY(),color:COLORS[(spawned++)%COLORS.length],hat:spawned%3===0,phase:Math.random()*6});
+joinedCount=2+students.length;
+document.getElementById("marchPill").textContent="🎓 "+joinedCount+" students dancing";
+document.getElementById("acadPill").textContent="Academy "+(buildingIdx+1)+" of 22";}
+// initial 2 + joiners walk to slots behind santa
+const all=[{init:0,color:COLORS[1],hat:true,phase:0},{init:1,color:COLORS[3],hat:false,phase:2},...students];
+all.forEach((s,i)=>{const slot=slotPos(i);
+if(s.init!==undefined){person(slot.x,slot.y,slot.s,s.color,t,s.phase,s.hat)}
+else{s.x+=(slot.x-s.x)*.022;s.y+=(slot.y-s.y)*.03;person(s.x,s.y,slot.s,s.color,t,s.phase,s.hat)}});
+santa(W*.56,groundY()+H*.05,1.15,t);
+if(el>ACADEMIES.length*cycle&&!finaleShown){finaleShown=true;document.getElementById("finale").style.display="flex"}}
+function frame(t){if(state==="landing")sky(t);
+else if(state==="reading"){const el=(t-t0)/1000;readingRoom(t,el);
+if(el>=9){state="parade";paradeStart=t;document.getElementById("hud").style.display="flex"}}
+else parade(t);
+requestAnimationFrame(frame)}requestAnimationFrame(frame);
+// audio + open
+const song=document.getElementById("song");
+document.getElementById("openBtn").onclick=()=>{song.play().catch(()=>{});
+document.getElementById("landing").style.display="none";
+document.getElementById("voteBtn").style.display="block";
+state="reading";t0=performance.now()};
+// modals
+const $=id=>document.getElementById(id);
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".modal").style.display="none");
+$("sendBtn").onclick=()=>$("sendModal").style.display="flex";
+$("senderName").oninput=e=>$("prevName").textContent=e.target.value.trim()||"Your name";
+$("makeLink").onclick=()=>{const n=$("senderName").value.trim();if(!n)return toast("Enter your name bro 🙂");
+const link=location.origin+location.pathname+"?from="+encodeURIComponent(n);
+$("myLink").value=link;$("linkBox").style.display="block";
+$("waShare").onclick=()=>open("https://wa.me/?text="+encodeURIComponent("🎄 I sent you a Christmas gift! Open it: "+link),"_blank");
+$("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(link);toast("Link copied ✅")}catch(e){$("myLink").select();document.execCommand("copy");toast("Link copied ✅")}}};
+// hearts
+let counts={},myAcademy=localStorage.getItem("xmasAcademy")||"";
+async function loadCounts(){if(RELAY_URL.startsWith("REPLACE")){renderBoard();return}
+try{const r=await fetch(RELAY_URL+"?action=counts");const j=await r.json();counts=j.counts||{}}catch(e){}
+renderBoard()}
+function renderBoard(){$("board").innerHTML=ACADEMIES.map(a=>`<div class="row"><div class="nm">${a}</div><div class="ct">❤️ ${counts[a]||0}</div><button class="heart ${a===myAcademy?"mine":""}" data-a="${a}">❤️</button></div>`).join("");
+document.querySelectorAll(".heart").forEach(b=>b.onclick=()=>{pending=b.dataset.a;$("leadTitle").textContent="❤️ Heart for "+pending;$("voteModal").style.display="none";$("leadModal").style.display="flex"})}
+let pending="";
+$("voteBtn").onclick=()=>{$("voteModal").style.display="flex";loadCounts()};
+$("leadSubmit").onclick=async()=>{const name=$("leadName").value.trim(),mobile=$("leadMobile").value.trim();
+if(!name)return toast("Enter your name");
+if(!/^[6-9]\d{9}$/.test(mobile))return toast("Enter a valid 10-digit mobile number");
+if(!$("leadConsent").checked)return toast("Please tick the consent box");
+$("leadSubmit").disabled=true;$("leadSubmit").textContent="Sending…";
+try{if(!RELAY_URL.startsWith("REPLACE")){
+await fetch(RELAY_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({name,mobile,academy:pending,from:sender,ua:navigator.userAgent})})}
+myAcademy=pending;localStorage.setItem("xmasAcademy",pending);
+toast("❤️ Heart given to "+pending+"!");$("leadModal").style.display="none";await loadCounts();
+$("voteModal").style.display="flex";
+}catch(e){toast("Network issue — try again")}
+$("leadSubmit").disabled=false;$("leadSubmit").textContent="❤️ Give heart"};
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",3200)}
+loadCounts();
+</script></body></html>
